@@ -1,0 +1,68 @@
+:root{--rosa:#e8709a;--menta:#cfeedd;--nube:#ffffff;--tinta:#5b3a58;--papel:#fff8fb}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Cormorant Garamond",Georgia,serif;color:var(--tinta);overflow:hidden;
+  background:linear-gradient(180deg,#d3e6f8,#e6dff0 45%,#ffd1e3);display:grid;place-items:center}
+.blob{position:fixed;border-radius:50%;z-index:0}
+.b1{width:34vmax;height:12vmax;background:#fff;opacity:.75;top:5vh;left:-8vmax;border-radius:999px}
+.b2{width:30vmax;height:14vmax;background:#d9f3e3;opacity:.8;bottom:-4vmax;right:-8vmax;border-radius:999px}
+.b3{width:20vmax;height:8vmax;background:#fff;opacity:.6;bottom:18vh;left:-5vmax;border-radius:999px}
+.libro{position:relative;z-index:1;width:min(94vw,480px);height:min(94vh,780px);display:flex;flex-direction:column;gap:10px;perspective:1200px}
+
+/* Hoja de papel kraft rosado, sin bordes ni barras */
+.pagina{position:relative;flex:1;overflow:hidden;border-radius:14px;padding:72px 30px 66px;display:flex;text-align:center;
+  background-color:var(--papel);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:0 20px 44px rgba(200,100,150,.3);scrollbar-width:none}
+.pagina::-webkit-scrollbar{display:none}
+/* Bordes de papel rasgado arriba y abajo */
+.pagina::before,.pagina::after{content:"";position:absolute;left:0;right:0;height:44px;z-index:3;pointer-events:none;
+  background:linear-gradient(#f5a3c7 0 55%,var(--menta) 55%);
+  clip-path:polygon(0 0,100% 0,100% 72%,94% 88%,88% 66%,80% 92%,71% 70%,62% 90%,52% 68%,43% 88%,33% 66%,24% 90%,14% 70%,6% 88%,0 74%)}
+.pagina::before{top:0}
+.pagina::after{bottom:0;transform:scaleY(-1)}
+.pagina.pasa{animation:pasa .55s ease both;transform-origin:left center}
+.pagina.vuelve{animation:vuelve .55s ease both;transform-origin:right center}
+@keyframes pasa{from{opacity:0;transform:rotateY(-35deg) translateX(40px)}to{opacity:1;transform:none}}
+@keyframes vuelve{from{opacity:0;transform:rotateY(35deg) translateX(-40px)}to{opacity:1;transform:none}}
+
+.texto{position:relative;z-index:2;margin:auto;max-width:34ch;font-size:1.35rem}
+.texto p{font-size:1em;font-weight:500;line-height:1.4;margin:0 0 .85em}
+.portada p:first-child{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(2.6rem,12vw,3.8rem);line-height:1.05;color:var(--tinta)}
+.portada p:last-child{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(2.4rem,10vw,3.2rem);color:var(--rosa);margin-top:-.45em;transform:rotate(-4deg)}
+h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(2.2rem,9vw,3rem);color:var(--rosa);line-height:1.15;margin:.3em 0 .6em}
+.firma{font-family:"Playfair Display",serif;font-size:1.1em;margin:.2em 0 0}
+.corazon{width:70%;color:var(--rosa);margin-top:.4em}
+
+/* Decoración: hojas de línea y gerberas */
+.hoja-a,.hoja-b{position:absolute;z-index:1;width:90px;color:#8cc7a6;opacity:.75;pointer-events:none}
+.hoja-a{top:36px;left:6px}
+.hoja-b{bottom:36px;right:6px;transform:rotate(180deg)}
+.hoja{width:100%;display:block}
+.flor{position:absolute;z-index:1;width:110px;animation:mece 5s ease-in-out infinite;pointer-events:none}
+.flor.f0{top:24px;right:-24px;width:112px}
+.flor.f1{bottom:26px;left:-22px;width:96px;animation-delay:-1.5s}
+.flor.f2{top:46%;right:-34px;width:76px;animation-delay:-3s}
+.flor.f3{top:40%;left:-30px;width:70px;animation-delay:-2s}
+@keyframes mece{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.05)}}
+.gerbera{width:100%;height:auto;display:block}
+
+.botones{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;min-height:60px;align-items:center}
+.botones button{font:700 1.15rem "Cormorant Garamond",serif;border:0;border-radius:999px;padding:11px 24px;cursor:pointer;transition:transform .25s}
+.si{background:var(--rosa);color:#fff;box-shadow:0 4px 0 #c8527d}
+.si:hover{transform:scale(1.07)}
+.no{background:var(--menta);color:var(--tinta);box-shadow:0 4px 0 #a9d8bf}
+.gracias{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--rosa);text-align:center;margin:0}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--papel);background:var(--nube);color:var(--tinta);font-size:1.7rem;line-height:1;cursor:pointer}
+.nav button{box-shadow:0 3px 10px rgba(200,100,150,.25)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:focus-visible,.botones button:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.puntos{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.puntos i{width:9px;height:9px;border-radius:50%;background:rgba(232,112,154,.3)}
+.puntos i.on{background:var(--rosa);transform:scale(1.4)}
+#lluvia{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#lluvia span{position:absolute;top:-40px;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
