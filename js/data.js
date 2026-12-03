@@ -39,7 +39,7 @@ const PAGINAS = [
       "Tenía muchísimas ganas de abrazarte y decirte cuánto te quiero, pero al mismo tiempo me daba pena hacerlo porque mi hermano estaba ahí."] },
   { flores: ["rosa", "fucsia"],
     texto: [
-      "Ahora que mis sentimientos no han hecho más que confirmarse. Me he dado cuenta de que lo que siento por vos no es algo pequeño ni pasajero. Te quiero, y te quiero mucho.",
+      "Ahora que ha pasado más tiempo, mis sentimientos no han hecho más que confirmarse. Me he dado cuenta de que lo que siento por vos no es algo pequeño ni pasajero. Te quiero, y te quiero mucho.",
       "A veces pienso en aquella muchacha que vi por primera vez en marzo y de la que pensé: «Qué bonita es». Y me cuesta creer que ahora esa misma muchacha sea alguien a quien quiero tener a mi lado, alguien con quien quisiera compartir muchas más cosas.",
       "Y, aunque las cosas no se den como espero, siento que vale la pena intentarlo. Porque vos sos una persona que vale la pena, y lo que siento por vos es lo suficientemente importante como para atreverme a dar este paso."] },
   { flores: [],
